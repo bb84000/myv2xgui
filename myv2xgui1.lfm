@@ -1,7 +1,7 @@
 object Fv2xGUI: TFv2xGUI
-  Left = 324
+  Left = 641
   Height = 445
-  Top = 127
+  Top = 197
   Width = 734
   AllowDropFiles = True
   Anchors = []

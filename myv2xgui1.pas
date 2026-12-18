@@ -659,9 +659,8 @@ begin
       CBLevel.ItemIndex:= 1;            // 3.1
     end;
     2: begin                              // H265
-      for i:=0 to length(ah265profile)-1 do
-        CBProfile.Items[i]:= ah265profile[i];
-      CBProfile.ItemIndex:= 0;            // Main
+      LProfil.Visible:= False;
+      CBProfile.Visible:= False;
       LLevel.Visible:= False;             // Level dont work
       CBLevel.Visible:= False;
     end;
