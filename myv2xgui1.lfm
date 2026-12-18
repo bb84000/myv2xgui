@@ -1,0 +1,516 @@
+object Fv2xGUI: TFv2xGUI
+  Left = 324
+  Height = 445
+  Top = 127
+  Width = 734
+  AllowDropFiles = True
+  Anchors = []
+  BorderStyle = bsSingle
+  Caption = 'Video2xGUI'
+  ClientHeight = 445
+  ClientWidth = 734
+  Position = poDesktopCenter
+  LCLVersion = '4.8.0.0'
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnDropFiles = FormDropFiles
+  object Panel1: TPanel
+    Left = 16
+    Height = 226
+    Top = 8
+    Width = 704
+    BevelInner = bvLowered
+    ClientHeight = 226
+    ClientWidth = 704
+    TabOrder = 0
+    object LInFile: TLabel
+      Left = 17
+      Height = 17
+      Top = 20
+      Width = 102
+      AutoSize = False
+      Caption = 'Fichier d''entrée'
+    end
+    object EInFile: TEdit
+      Left = 120
+      Height = 25
+      Hint = 'Cliquez sur le bouton à droite pour sélectionner une vidéo ou glissez un ficher vidéo ici. '
+      Top = 18
+      Width = 520
+      DragKind = dkDock
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      OnChange = FileEnter
+    end
+    object SBtnIn: TSpeedButton
+      Left = 656
+      Height = 25
+      Top = 18
+      Width = 25
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+        00FF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FF0000
+        00FF008484FF008484FF008484FF008484FF008484FF008484FF008484FF0084
+        84FF008484FF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FF00FF
+        FFFF000000FF008484FF008484FF008484FF008484FF008484FF008484FF0084
+        84FF008484FF008484FF000000FFFFFFFF00FFFFFF00FFFFFF00000000FFFFFF
+        FFFF00FFFFFF000000FF008484FF008484FF008484FF008484FF008484FF0084
+        84FF008484FF008484FF008484FF000000FFFFFFFF00FFFFFF00000000FF00FF
+        FFFFFFFFFFFF00FFFFFF000000FF008484FF008484FF008484FF008484FF0084
+        84FF008484FF008484FF008484FF008484FF000000FFFFFFFF00000000FFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFF000000FF000000FF000000FF000000FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF00FF
+        FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FF00FF
+        FFFFFFFFFFFF00FFFFFF000000FF000000FF000000FF000000FF000000FF0000
+        00FF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF000000
+        00FF000000FF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00000000FF000000FF000000FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00000000FF000000FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00000000FFFFFF
+        FF00FFFFFF00FFFFFF00000000FFFFFFFF00000000FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF000000
+        00FF000000FF000000FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+      }
+      OnClick = SBtnInClick
+    end
+    object LOutFile: TLabel
+      Left = 17
+      Height = 17
+      Top = 50
+      Width = 102
+      AutoSize = False
+      Caption = 'Fichier de sortie'
+    end
+    object EOutFile: TEdit
+      Left = 120
+      Height = 25
+      Top = 48
+      Width = 520
+      TabOrder = 1
+      OnChange = FileEnter
+    end
+    object SBtnOut: TSpeedButton
+      Left = 656
+      Height = 25
+      Top = 50
+      Width = 25
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00C58B
+        80FFC06860FFB05850FFA05050FFA05050FFA05050FF904850FF904840FF9048
+        40FF804040FF803840FF803840FF703840FF703830FFFFFFFF00FFFFFF00D068
+        70FFF09090FFE08080FFB04820FF403020FFC0B8B0FFC0B8B0FFD0C0C0FFD0C8
+        C0FF505050FFA04030FFA04030FFA03830FF703840FFFFFFFF00FFFFFF00D070
+        70FFFF98A0FFF08880FFE08080FF705850FF404030FF907870FFF0E0E0FFF0E8
+        E0FF908070FFA04030FFA04040FFA04030FF803840FFFFFFFF00FFFFFF00D078
+        70FFFFA0A0FFF09090FFF08880FF705850FF000000FF404030FFF0D8D0FFF0E0
+        D0FF807860FFB04840FFB04840FFA04040FF804040FFFFFFFF00FFFFFF00D078
+        80FFFFA8B0FFFFA0A0FFF09090FF705850FF705850FF705850FF705850FF7060
+        50FF806860FFC05850FFB05050FFB04840FF804040FFFFFFFF00FFFFFF00E080
+        80FFFFB0B0FFFFB0B0FFFFA0A0FFF09090FFF08880FFE08080FFE07880FFD070
+        70FFD06870FFC06060FFC05850FFB05050FF904840FFFFFFFF00FFFFFF00E088
+        90FFFFB8C0FFFFB8B0FFD06060FFC06050FFC05850FFC05040FFB05030FFB048
+        30FFA04020FFA03810FFC06060FFC05850FF904840FFFFFFFF00FFFFFF00E090
+        90FFFFC0C0FFD06860FFFFFFFFFFFFFFFFFFFFF8F0FFF0F0F0FFF0E8E0FFF0D8
+        D0FFE0D0C0FFE0C8C0FFA03810FFC06060FF904850FFFFFFFF00FFFFFF00E098
+        A0FFFFC0C0FFD07070FFFFFFFFFFFFFFFFFFFFFFFFFFFFF8F0FFF0F0F0FFF0E8
+        E0FFF0D8D0FFE0D0C0FFA04020FFD06860FFA05050FFFFFFFF00FFFFFF00F0A0
+        A0FFFFC0C0FFE07870FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8F0FFF0F0
+        F0FFF0E8E0FFF0D8D0FFB04830FFD07070FFA05050FFFFFFFF00FFFFFF00F0A8
+        A0FFFFC0C0FFE08080FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8
+        F0FFF0F0F0FFF0E8E0FF005030FF00000000A05050FFFFFFFF00FFFFFF00F0B0
+        B0FFFFC0C0FFF08890FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFF8F0FFF0F0F0FFC05040FF603030FFB05850FFFFFFFF00FFFFFF00F0B0
+        B0FFFFC0C0FFFF9090FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFF8F0FFC05850FFB05860FFB05860FFFFFFFF00FFFFFF00F0B8
+        B0FFF0B8B0FFF0B0B0FFF0B0B0FFF0A8B0FFF0A0A0FFE098A0FFE09090FFE090
+        90FFE08890FFE08080FFD07880FFD07870FFD07070FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+      }
+      OnClick = SBtnOutClick
+    end
+    object LWidth: TLabel
+      Left = 17
+      Height = 17
+      Top = 110
+      Width = 90
+      AutoSize = False
+      Caption = 'Largeur (px)'
+    end
+    object SEWidth: TSpinEdit
+      Left = 120
+      Height = 25
+      Top = 108
+      Width = 95
+      TabOrder = 2
+      Value = 1280
+    end
+    object LHeight: TLabel
+      Left = 17
+      Height = 17
+      Top = 140
+      Width = 90
+      AutoSize = False
+      Caption = 'Hauteur (px)'
+    end
+    object SEHeight: TSpinEdit
+      Left = 120
+      Height = 25
+      Top = 138
+      Width = 95
+      TabOrder = 3
+      Value = 720
+    end
+    object LBitrate: TLabel
+      Left = 17
+      Height = 17
+      Top = 170
+      Width = 90
+      AutoSize = False
+      Caption = 'Bitrate (Kb/s)'
+    end
+    object SEBitrate: TSpinEdit
+      Left = 120
+      Height = 25
+      Top = 168
+      Width = 95
+      TabOrder = 4
+      Value = 1000
+    end
+    object CBProfile: TComboBox
+      Left = 280
+      Height = 25
+      Top = 138
+      Width = 100
+      ItemHeight = 17
+      ItemIndex = 1
+      Items.Strings = (
+        'baseline'
+        'main'
+        'high'
+        'high10'
+        'high422'
+        'high444'
+      )
+      TabOrder = 5
+      Text = 'main'
+      OnChange = CBProfileChange
+    end
+    object LProfil: TLabel
+      Left = 232
+      Height = 17
+      Top = 140
+      Width = 64
+      AutoSize = False
+      Caption = 'Profil'
+    end
+    object LLevel: TLabel
+      Left = 232
+      Height = 17
+      Top = 170
+      Width = 64
+      AutoSize = False
+      Caption = 'Level'
+    end
+    object CBLevel: TComboBox
+      Left = 280
+      Height = 25
+      Top = 168
+      Width = 100
+      ItemHeight = 17
+      ItemIndex = 3
+      Items.Strings = (
+        '3.0'
+        '3.1'
+        '3.2'
+        '4.0'
+        '4.1'
+        '4.2'
+      )
+      TabOrder = 6
+      Text = '4.0'
+    end
+    object LTransform: TLabel
+      Left = 17
+      Height = 17
+      Top = 80
+      Width = 87
+      AutoSize = False
+      Caption = 'Traitement'
+    end
+    object CBTransform: TComboBox
+      Left = 120
+      Height = 25
+      Top = 78
+      Width = 176
+      ItemHeight = 17
+      ItemIndex = 0
+      Items.Strings = (
+        'libplacebo (Upscale)'
+        'RealESRGAN (Upscale)'
+        'RealCUGAN (Upscale)'
+        'RIFE (Trame interpolate)'
+      )
+      TabOrder = 7
+      Text = 'libplacebo (Upscale)'
+      OnChange = CBTransformChange
+    end
+    object LShader: TLabel
+      Left = 448
+      Height = 17
+      Top = 80
+      Width = 95
+      AutoSize = False
+      Caption = 'Shader'
+    end
+    object CBShader: TComboBox
+      Left = 520
+      Height = 25
+      Top = 78
+      Width = 152
+      ItemHeight = 17
+      Items.Strings = (
+        ''
+      )
+      TabOrder = 8
+    end
+    object LScaling: TLabel
+      Left = 440
+      Height = 17
+      Top = 202
+      Width = 90
+      AutoSize = False
+      Caption = 'Mise à échelle '
+    end
+    object SEScaling: TSpinEdit
+      Left = 544
+      Height = 25
+      Top = 200
+      Width = 95
+      MaxValue = 4
+      MinValue = 2
+      TabOrder = 9
+      Value = 2
+    end
+    object LNoise: TLabel
+      Left = 448
+      Height = 17
+      Top = 112
+      Width = 90
+      AutoSize = False
+      Caption = 'Niveau bruit'
+    end
+    object SENoise: TSpinEdit
+      Left = 544
+      Height = 25
+      Top = 108
+      Width = 96
+      MaxValue = 3
+      MinValue = -1
+      TabOrder = 10
+      OnChange = SENoiseChange
+    end
+    object LSynchro: TLabel
+      Left = 448
+      Height = 17
+      Top = 172
+      Width = 90
+      AutoSize = False
+      Caption = 'Décal. synchro'
+    end
+    object SESynchro: TSpinEdit
+      Left = 544
+      Height = 25
+      Top = 168
+      Width = 96
+      MaxValue = 3
+      TabOrder = 11
+    end
+    object LThreads: TLabel
+      Left = 448
+      Height = 17
+      Top = 140
+      Width = 90
+      AutoSize = False
+      Caption = 'Threads'
+    end
+    object SEThreads: TSpinEdit
+      Left = 544
+      Height = 25
+      Top = 136
+      Width = 96
+      MaxValue = 50
+      MinValue = 1
+      TabOrder = 12
+      Value = 1
+      OnChange = SEThreadsChange
+    end
+    object CBEncoder: TComboBox
+      Left = 280
+      Height = 25
+      Top = 108
+      Width = 100
+      ItemHeight = 17
+      ItemIndex = 0
+      Items.Strings = (
+        'Auto'
+        'H.264-AVC'
+        'H265-HEVC'
+        'VP9'
+        ''
+      )
+      TabOrder = 13
+      Text = 'Auto'
+      OnChange = CBEncoderChange
+    end
+    object LEncoder: TLabel
+      Left = 232
+      Height = 17
+      Top = 110
+      Width = 64
+      AutoSize = False
+      Caption = 'Codec'
+    end
+  end
+  object BtnGo: TButton
+    Left = 120
+    Height = 25
+    Top = 376
+    Width = 90
+    Caption = 'Démarrer'
+    Enabled = False
+    TabOrder = 1
+    OnClick = BtnGoClick
+  end
+  object BtnStop: TButton
+    Left = 224
+    Height = 25
+    Top = 376
+    Width = 90
+    Caption = 'Arrêter'
+    Enabled = False
+    TabOrder = 2
+    OnClick = BtnStopClick
+  end
+  object BtnQuit: TButton
+    Left = 536
+    Height = 25
+    Top = 376
+    Width = 75
+    Caption = 'Quitter'
+    TabOrder = 3
+    OnClick = BtnQuitClick
+  end
+  object Panel2: TPanel
+    Left = 0
+    Height = 32
+    Top = 413
+    Width = 734
+    Align = alBottom
+    Alignment = taLeftJustify
+    BevelInner = bvLowered
+    ClientHeight = 32
+    ClientWidth = 734
+    TabOrder = 4
+    object LStatusL: TLabel
+      Left = 18
+      Height = 17
+      Top = 8
+      Width = 422
+      AutoSize = False
+    end
+    object LStatusR: TLabel
+      Left = 448
+      Height = 17
+      Top = 8
+      Width = 272
+      Alignment = taRightJustify
+      AutoSize = False
+    end
+  end
+  object Panel3: TPanel
+    Left = 16
+    Height = 106
+    Top = 256
+    Width = 706
+    BevelInner = bvLowered
+    Caption = 'Panel3'
+    ClientHeight = 106
+    ClientWidth = 706
+    TabOrder = 5
+    object Memo1: TMemo
+      Left = 2
+      Height = 102
+      Top = 2
+      Width = 702
+      Align = alClient
+      BorderStyle = bsNone
+      Lines.Strings = (
+        'Memo1'
+      )
+      ReadOnly = True
+      ScrollBars = ssAutoBoth
+      TabOrder = 0
+    end
+  end
+  object SpeedButton1: TSpeedButton
+    Left = 139
+    Height = 1
+    Top = 387
+    Width = 53
+  end
+  object BtnSettings: TButton
+    Left = 328
+    Height = 25
+    Top = 376
+    Width = 90
+    Caption = 'Configuration'
+    TabOrder = 6
+    OnClick = BtnSettingsClick
+  end
+  object BtnAbout: TButton
+    Left = 432
+    Height = 25
+    Top = 376
+    Width = 90
+    Caption = 'A propos'
+    TabOrder = 7
+    OnClick = BtnAboutClick
+  end
+  object OD1: TOpenDialog
+    Left = 640
+    Top = 256
+  end
+  object SD1: TSaveDialog
+    Left = 672
+    Top = 256
+  end
+  object OsVersion: TbbOsVersion
+    ProdStrs.Strings = (
+      ''
+      'Home'
+      'Professional'
+      'Server'
+    )
+    Left = 593
+    Top = 256
+  end
+end
