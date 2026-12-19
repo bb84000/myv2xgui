@@ -20,9 +20,9 @@
     <VersionInfo>
       <UseVersionInfo Value="True"/>
       <MinorVersionNr Value="3"/>
-      <BuildNr Value="3"/>
+      <BuildNr Value="4"/>
       <Attributes pvaPreRelease="True"/>
-      <StringTable Comments="GUI for video2x console application" CompanyName="bb - sdtp" FileDescription="GUI for video2x console application" InternalName="myv2xgui" LegalTrademarks="bb - sdtp - defcember 2026" OriginalFilename="myv2xgui.exe" ProductName="myv2xgui" ProductVersion="0.3.0.3"/>
+      <StringTable Comments="GUI for video2x console application" CompanyName="bb - sdtp" FileDescription="GUI for video2x console application" InternalName="myv2xgui" LegalTrademarks="bb - sdtp - defcember 2026" OriginalFilename="myv2xgui.exe" ProductName="myv2xgui" ProductVersion="0.3.0.4"/>
     </VersionInfo>
     <BuildModes Count="1">
       <Item1 Name="Default" Default="True"/>
@@ -89,6 +89,7 @@
     <Linking>
       <Debugging>
         <GenerateDebugInfo Value="False"/>
+        <RunWithoutDebug Value="True"/>
         <DebugInfoType Value="dsDwarf3"/>
       </Debugging>
       <Options>

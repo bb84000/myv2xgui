@@ -1,13 +1,13 @@
 object Fv2xGUI: TFv2xGUI
   Left = 641
-  Height = 445
+  Height = 431
   Top = 197
   Width = 734
   AllowDropFiles = True
   Anchors = []
   BorderStyle = bsSingle
   Caption = 'Video2xGUI'
-  ClientHeight = 445
+  ClientHeight = 431
   ClientWidth = 734
   Position = poDesktopCenter
   LCLVersion = '4.8.0.0'
@@ -16,7 +16,7 @@ object Fv2xGUI: TFv2xGUI
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnDropFiles = FormDropFiles
-  object Panel1: TPanel
+  object PMain: TPanel
     Left = 16
     Height = 226
     Top = 8
@@ -361,7 +361,6 @@ object Fv2xGUI: TFv2xGUI
       MinValue = 1
       TabOrder = 12
       Value = 1
-      OnChange = SEThreadsChange
     end
     object CBEncoder: TComboBox
       Left = 280
@@ -390,72 +389,75 @@ object Fv2xGUI: TFv2xGUI
       Caption = 'Codec'
     end
   end
-  object BtnGo: TButton
-    Left = 120
-    Height = 25
-    Top = 376
-    Width = 90
-    Caption = 'Démarrer'
-    Enabled = False
-    TabOrder = 1
-    OnClick = BtnGoClick
-  end
-  object BtnStop: TButton
-    Left = 224
-    Height = 25
-    Top = 376
-    Width = 90
-    Caption = 'Arrêter'
-    Enabled = False
-    TabOrder = 2
-    OnClick = BtnStopClick
-  end
-  object BtnQuit: TButton
-    Left = 536
-    Height = 25
-    Top = 376
-    Width = 75
-    Caption = 'Quitter'
-    TabOrder = 3
-    OnClick = BtnQuitClick
-  end
-  object Panel2: TPanel
+  object Pbuttons: TPanel
     Left = 0
-    Height = 32
-    Top = 413
+    Height = 55
+    Top = 376
     Width = 734
     Align = alBottom
     Alignment = taLeftJustify
     BevelInner = bvLowered
-    ClientHeight = 32
+    ClientHeight = 55
     ClientWidth = 734
-    TabOrder = 4
-    object LStatusL: TLabel
-      Left = 18
-      Height = 17
-      Top = 8
-      Width = 422
-      AutoSize = False
+    TabOrder = 1
+    object BtnQuit: TButton
+      Left = 522
+      Height = 25
+      Top = 15
+      Width = 75
+      Caption = 'Quitter'
+      TabOrder = 0
+      OnClick = BtnQuitClick
     end
-    object LStatusR: TLabel
-      Left = 448
-      Height = 17
-      Top = 8
-      Width = 272
-      Alignment = taRightJustify
-      AutoSize = False
+    object BtnAbout: TButton
+      Left = 422
+      Height = 25
+      Top = 15
+      Width = 90
+      Caption = 'A propos'
+      TabOrder = 1
+      OnClick = BtnAboutClick
+    end
+    object BtnSettings: TButton
+      Left = 322
+      Height = 25
+      Top = 15
+      Width = 90
+      Caption = 'Configuration'
+      TabOrder = 2
+      OnClick = BtnSettingsClick
+    end
+    object BtnStop: TButton
+      Left = 222
+      Height = 25
+      Top = 15
+      Width = 90
+      Caption = 'Arrêter'
+      Enabled = False
+      TabOrder = 3
+      OnClick = BtnStopClick
+    end
+    object BtnGo: TButton
+      Left = 122
+      Height = 25
+      Top = 15
+      Width = 90
+      Caption = 'Démarrer'
+      Enabled = False
+      TabOrder = 4
+      OnClick = BtnGoClick
     end
   end
-  object Panel3: TPanel
+  object PMemo: TPanel
     Left = 16
     Height = 106
     Top = 256
     Width = 706
     BevelInner = bvLowered
-    Caption = 'Panel3'
+    Caption = 'PMemo'
     ClientHeight = 106
     ClientWidth = 706
-    TabOrder = 5
+    TabOrder = 2
     object Memo1: TMemo
       Left = 2
       Height = 102
@@ -477,23 +479,14 @@ object Fv2xGUI: TFv2xGUI
     Top = 387
     Width = 53
   end
-  object BtnSettings: TButton
-    Left = 328
-    Height = 25
-    Top = 376
-    Width = 90
-    Caption = 'Configuration'
-    TabOrder = 6
-    OnClick = BtnSettingsClick
-  end
-  object BtnAbout: TButton
-    Left = 432
-    Height = 25
-    Top = 376
-    Width = 90
-    Caption = 'A propos'
-    TabOrder = 7
-    OnClick = BtnAboutClick
+  object StMessages: TStaticText
+    Left = 325
+    Height = 18
+    Top = 248
+    Width = 75
+    AutoSize = True
+    Caption = '  Messages  '
+    TabOrder = 3
   end
   object OD1: TOpenDialog
     Left = 640

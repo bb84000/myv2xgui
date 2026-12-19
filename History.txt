@@ -1,5 +1,11 @@
 Version 0.3.0.2 - 18/12/2026
-First publication
+- First publication
 
 Version 0.3.0.3 - 18/12/2026
-Removed H265 profile.
+- Removed H265 profile. profile is defined by ffmpeg according video parameters
+
+Version 0.3.0.4 - 19/12/2026
+- Upgraded ssl components
+- Ghanged update function in AboutBox
+- Added installer
+

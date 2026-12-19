@@ -145,9 +145,6 @@ object FSettings: TFSettings
       Width = 224
       AutoSize = False
       Caption = 'Ne pas rechercher de mise à jour'
-      Checked = True
-      Enabled = False
-      State = cbChecked
       TabOrder = 2
     end
     object LLangue: TLabel

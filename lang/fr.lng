@@ -46,11 +46,6 @@ BtnSettings.Caption=Configuration
 BtnQuit.Caption=Quitter
 BtnAbout.Caption=A propos
 
-MnuItemChangeTime.Caption=Traduire la date et l'heure
-LTime.Hint=Cliquez sur le bouton doit de la souris %spour activer/désactiver la traduction de la date
-DayNames=Dimanche,Lundi,Mardi,Mercredi,Jeudi,Vendredi,Samedi
-MonthNames=Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre
-
 [FSettings]
 ;Settings
 Caption=Préférences de %s

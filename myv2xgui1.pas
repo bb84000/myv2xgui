@@ -13,9 +13,10 @@ uses
 
   {$IFDEF WINDOWS}
     Win32Proc, windows,  LazbbTlHelp32,
-  {$ENDIF}Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, AsyncProcess,
-  ExtCtrls, Buttons, Spin, MaskEdit, Process,  lazbbinifiles, lazbbutils,
-  settings1, lazbbOsVersion, LazUTF8, translations, lazbbaboutdlg, lazbbUpdateDlg, FileUtil;
+  {$ENDIF}Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
+  AsyncProcess, ExtCtrls, Buttons, Spin, MaskEdit, Process, lazbbinifiles,
+  lazbbutils, settings1, lazbbOsVersion, lazbbcontrols, LazUTF8, translations,
+  lazbbaboutdlg, lazbbUpdateDlg, FileUtil;
 
 type
 
@@ -23,22 +24,21 @@ type
   { TFv2xGUI }
 
   TFv2xGUI = class(TForm)
-    BtnSettings: TButton;
     BtnAbout: TButton;
+    BtnGo: TButton;
+    BtnQuit: TButton;
+    BtnSettings: TButton;
+    BtnStop: TButton;
     CBEncoder: TComboBox;
     LEncoder: TLabel;
+    Memo1: TMemo;
     OsVersion: TbbOsVersion;
-    BtnGo: TButton;
-    BtnStop: TButton;
-    BtnQuit: TButton;
     CBLevel: TComboBox;
     CBShader: TComboBox;
     CBProfile: TComboBox;
     CBTransform: TComboBox;
     EInFile: TEdit;
     EOutFile: TEdit;
-    LStatusL: TLabel;
-    LStatusR: TLabel;
     LBitrate: TLabel;
     LHeight: TLabel;
     LInFile: TLabel;
@@ -52,11 +52,10 @@ type
     LProfil: TLabel;
     LTransform: TLabel;
     LWidth: TLabel;
-    Memo1: TMemo;
     OD1: TOpenDialog;
-    Panel1: TPanel;
-    Panel2: TPanel;
-    Panel3: TPanel;
+    PMain: TPanel;
+    Pbuttons: TPanel;
+    PMemo: TPanel;
     SBtnIn: TSpeedButton;
     SBtnOut: TSpeedButton;
     SD1: TSaveDialog;
@@ -68,6 +67,7 @@ type
     SEWidth: TSpinEdit;
     SEScaling: TSpinEdit;
     SpeedButton1: TSpeedButton;
+    StMessages: TStaticText;
     procedure BtnAboutClick(Sender: TObject);
     procedure BtnGoClick(Sender: TObject);
     procedure BtnQuitClick(Sender: TObject);
@@ -88,7 +88,6 @@ type
     procedure SBtnInClick(Sender: TObject);
     procedure SBtnOutClick(Sender: TObject);
     procedure SENoiseChange(Sender: TObject);
-    procedure SEThreadsChange(Sender: TObject);
   private
     Initialized: Boolean;
     CompileDateTime: TDateTime;
@@ -243,7 +242,7 @@ begin
     LazGetShortLanguageID(CurLangStr);
     CurLangStr:= GetLanguageID.LanguageCode;
   {$ENDIF}
-  version := GetVersionInfo.ProductVersion;
+  version := GetVersionInfo.FileVersion;
   ProgAppDataPath := UserAppsDataPath + PathDelim + ProgName + PathDelim;
   if not DirectoryExists(ProgAppDataPath) then
   begin
@@ -261,7 +260,7 @@ begin
     Initialize;
     Application.ProcessMessages;
     // async call to let icons loading
-    //Application.QueueAsyncCall(@CheckUpdate, ChkVerInterval);         //second parameter implicitly transtyped to PtrInt,
+    Application.QueueAsyncCall(@CheckUpdate, ChkVerInterval);         //second parameter implicitly transtyped to PtrInt,
   end;
 end;
 
@@ -271,11 +270,17 @@ var
   i: integer;
 begin
   if initialized then exit;
+  //Center buttons
+  BtnGo.Left:= (Pbuttons.Width-((BtnGo.Width+BtnStop.Width+BtnSettings.Width+
+                                 BtnAbout.Width+BtnQuit.Width)+40)) div 2;
+  BtnStop.Left:= BtnGo.Left+BtnGo.Width+10;
+  BtnSettings.Left:= BtnStop.Left+BtnStop.Width+10;
+  BtnAbout.Left:= BtnSettings.Left+BtnSettings.Width+10;
+  BtnQuit.Left:= BtnAbout.Left+BtnAbout.Width+10;
   CBTransformChange(self);      // to remove non pertinent boxes for default processor
   CBTransform.Items.Delete(3);  // RIFE not currently implemented
-  CBEncoderChange(self);
-  ChkOtherVxRun;
-
+  CBEncoderChange(self);        // update checkboxes
+  ChkOtherVxRun;                // Check if anbother instance of vide2x is running
   // Now, main settings
   FSettings.Settings.AppName:= LowerCase(ProgName);
   ConfigFileName:= ProgAppDataPath+'settings.xml';
@@ -373,8 +378,6 @@ begin
      if (length(sNewVer)=0) and (length(errmsg)=0)then
      begin
        Application.ProcessMessages;
-       //sNewVer:= AboutBox.ChkNewVersion;
-       //errmsg:= AboutBox.ErrorMessage;
        sNewVer:= UpdateDlg.ChkNewVersion(UpdateDlg.ChkVerUrl, errmsg) ;
      end;
      if length(sNewVer)=0 then
@@ -385,12 +388,9 @@ begin
                     true, mtError, alertpos)= mrYesToAll then FSettings.Settings.NoChkNewVer:= true;
        exit;
      end;
-     NewVer := VersionToInt(sNewVer);
      // Cannot get new version
-     if NewVer < 0 then exit;
-     //CurVer := VersionToInt('0.1.0.0');     //Test version check
-     CurVer := VersionToInt(version);
-     if NewVer > CurVer then
+     //version:= '0.1.0.0';     //Test version check
+     if CompareVersions(sNewVer, version)= Greater then
      begin
        FSettings.Settings.LastVersion:= sNewVer;
        AboutBox.LUpdate.Caption := Format(AboutBox.sUpdateAvailable, [sNewVer]);
@@ -398,7 +398,6 @@ begin
        UpdateDlg.sNewVer:= sNewVer;
        UpdateDlg.NewVersion:= true;
        {$IFDEF WINDOWS}
-
        if UpdateDlg.ShowModal = mryes then BtnQuitClick(nil);    // New version install experimental
        {$ELSE}
          AboutBox.ShowModal;
@@ -533,7 +532,7 @@ begin
   BtnStop.Enabled:= True;
   BtnQuit.Enabled:= False;
   BtnSettings.Enabled:= False;
-  Panel1.Enabled:= False;
+  PMain.Enabled:= False;
   Try
     MainProcess := TAsyncProcess.Create(nil);
     MainProcess.Priority:= ppNormal;
@@ -783,7 +782,7 @@ begin
     BtnSettings.Enabled:= True;
     BtnStop.Enabled:= False;
     BtnQuit.Enabled:= True;
-    Panel1.Enabled:= True;
+    PMain.Enabled:= True;
 end;
 
 procedure TFv2xGUI.Memo1Change(Sender: TObject);
@@ -793,7 +792,10 @@ end;
 
 procedure TFv2xGUI.SBtnInClick(Sender: TObject);
 begin
-   if OD1.Execute then
+ // openFileDialog.Filter = "Images (*.jpg;*.png)|*.jpg;*.png|Tous les fichiers (*.*)|*.*";
+
+  OD1.Filter:= 'Video files (*.mp4,*.mkv,*.ts,...)|*.ts;*.mp4;*.mkv;*.mov;*.avi|Tous les fichiers (*.*)|*.*';
+  if OD1.Execute then
      EInFile.Text:= OD1.FileName;
 end;
 
@@ -808,10 +810,7 @@ begin
 ////
 end;
 
-procedure TFv2xGUI.SEThreadsChange(Sender: TObject);
-begin
 
-end;
 
 procedure TFv2xGUI.ChkOtherVxRun;     // Windows only
 var
@@ -915,6 +914,41 @@ begin
     // About box
     AboutBox.LVersion.Hint:= OSVersion.VerDetail;
     AboutBox.Translate(LngFile);
+
+    // UpdateDlg
+    UpdateDlg.Translate (LangFile);
+
+    // Alert
+    sUpdateAlertBox:=ReadString('main','UpdateAlertBox','Version actuelle: %sUne nouvelle version %s est disponible. Cliquer pour la télécharger');
+    sNoLongerChkUpdates:=ReadString('main','NoLongerChkUpdates','Ne plus rechercher les mises à jour');
+
+    // indy Error messages
+    idHttpErrMsgNames[0]:= ReadString('idHttpErr','idSSLLibraryNotFound','Bibliothèque SSL introuvable');
+    idHttpErrMsgNames[1]:= ReadString('idHttpErr','IdUnknownProtocol', 'Protocole inconnu');
+    idHttpErrMsgNames[2]:= ReadString('idHttpErr','IdHostNotFound', 'Hôte non trouvé');
+    idHttpErrMsgNames[3]:= ReadString('idHttpErr','idHTTP302','Page redirigée provisoirement (302)');
+    idHttpErrMsgNames[10]:= ReadString('idHttpErr','IdUnknownError', 'Erreur inconnue: %s');
+
+    // No longer valid. Error codes are not yet translated  (version 1.0.6.2)
+    // HTTP Error messages
+    HttpErrMsgNames[0] := ReadString('HttpErr','SErrInvalidProtocol','Protocole "%s" invalide');
+    HttpErrMsgNames[1] := ReadString('HttpErr','SErrReadingSocket','Erreur de lecture des données à partir du socket');
+    HttpErrMsgNames[2] := ReadString('HttpErr','SErrInvalidProtocolVersion','Version de protocole invalide en réponse: %s');
+    HttpErrMsgNames[3] := ReadString('HttpErr','SErrInvalidStatusCode','Code de statut de réponse invalide: %s');
+    HttpErrMsgNames[4] := ReadString('HttpErr','SErrUnexpectedResponse','Code de statut de réponse non prévu: %s');
+    HttpErrMsgNames[5] := ReadString('HttpErr','SErrChunkTooBig','Bloc trop grand');
+    HttpErrMsgNames[6] := ReadString('HttpErr','SErrChunkLineEndMissing','Fin de ligne du bloc manquante');
+    HttpErrMsgNames[7] := ReadString('HttpErr','SErrMaxRedirectsReached','Nombre maximum de redirections atteint: %s');
+    // Socket error messages
+    HttpErrMsgNames[8] := ReadString('HttpErr','strHostNotFound','Résolution du nom d''hôte pour "%s" impossible.');
+    HttpErrMsgNames[9] := ReadString('HttpErr','strSocketCreationFailed','Echec de la création du socket: %s');
+    HttpErrMsgNames[10] := ReadString('HttpErr','strSocketBindFailed','Echec de liaison du socket: %s');
+    HttpErrMsgNames[11] := ReadString('HttpErr','strSocketListenFailed','Echec de l''écoute sur le port n° %s, erreur %s');
+    HttpErrMsgNames[12]:=ReadString('HttpErr','strSocketConnectFailed','Echec de la connexion à %s');
+    HttpErrMsgNames[13]:=ReadString('HttpErr','strSocketAcceptFailed','Connexion refusée d''un client sur le socket: %s, erreur %s');
+    HttpErrMsgNames[14]:=ReadString('HttpErr','strSocketAcceptWouldBlock','La connexion pourrait bloquer le socket: %s');
+    HttpErrMsgNames[15]:=ReadString('HttpErr','strSocketIOTimeOut','Impossible de fixer le timeout E/S à %s');
+    HttpErrMsgNames[16]:=ReadString('HttpErr','strErrNoStream','Flux du socket non assigné');
 
 
   end;
