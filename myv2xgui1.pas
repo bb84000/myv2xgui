@@ -331,8 +331,8 @@ begin
   AboutBox.UrlProgSite:=  IniFile.ReadString('urls', 'UrlProgSite','https://github.com/bb84000/myv2xgui');
   AboutBox.UrlSourceCode:= IniFile.ReadString('urls', 'UrlSourceCode','https://github.com/bb84000/myv2xgui');
   UpdateDlg.ChkVerUrl:=  AboutBox.ChkVerURL;
-  //UpdateDlg.UrlInstall:= IniFile.ReadString('urls', 'UrlInstall', 'https://github.com/bb84000/mailsinbox/raw/refs/heads/master/mailsinbox.zip');
-  //UpdateDlg.ExeInstall:= IniFile.ReadString('urls', 'ExeInstall', 'InstallMailsInBox.exe');
+  UpdateDlg.UrlInstall:= IniFile.ReadString('urls', 'UrlInstall', 'https://github.com/bb84000/myv2xgui/raw/refs/heads/main/myv2xgui.zip');
+  UpdateDlg.ExeInstall:= IniFile.ReadString('urls', 'ExeInstall', 'Installmyv2xgui.exe');
   ChkVerInterval:= IniFile.ReadInt64('urls', 'ChkVerInterval', 3);
   if Assigned(IniFile) then IniFile.free;
   // Language dependent variables are updated in ModLangue procedure
