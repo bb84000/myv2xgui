@@ -15,8 +15,8 @@ uses
     Win32Proc, windows,  LazbbTlHelp32,
   {$ENDIF}Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls,
   AsyncProcess, ExtCtrls, Buttons, Spin, MaskEdit, Process, lazbbinifiles,
-  lazbbutils, settings1, lazbbOsVersion, lazbbcontrols, LazUTF8, translations,
-  lazbbaboutdlg, lazbbUpdateDlg, FileUtil;
+  lazbbutils, settings1, lazbbOsVersion, lazbbcontrols, ExProgressbar, LazUTF8,
+  translations, lazbbaboutdlg, lazbbUpdateDlg, FileUtil, LazStringUtils;
 
 type
 
@@ -30,7 +30,16 @@ type
     BtnSettings: TButton;
     BtnStop: TButton;
     CBEncoder: TComboBox;
+    EElapsed: TEdit;
+    ERemain: TEdit;
+    Efps: TEdit;
+    EFrames: TEdit;
+    LElapsed: TLabel;
+    LKFrame: TLabel;
+    LCompact: TLabel;
     LEncoder: TLabel;
+    Lfps: TLabel;
+    LRemain: TLabel;
     Memo1: TMemo;
     OsVersion: TbbOsVersion;
     CBLevel: TComboBox;
@@ -56,6 +65,8 @@ type
     PMain: TPanel;
     Pbuttons: TPanel;
     PMemo: TPanel;
+    PrgB1: TProgressbarEx;
+    ProgressbarEx1: TProgressbarEx;
     SBtnIn: TSpeedButton;
     SBtnOut: TSpeedButton;
     SD1: TSaveDialog;
@@ -67,7 +78,6 @@ type
     SEWidth: TSpinEdit;
     SEScaling: TSpinEdit;
     SpeedButton1: TSpeedButton;
-    StMessages: TStaticText;
     procedure BtnAboutClick(Sender: TObject);
     procedure BtnGoClick(Sender: TObject);
     procedure BtnQuitClick(Sender: TObject);
@@ -79,9 +89,11 @@ type
     procedure FileEnter(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormDropFiles(Sender: TObject; const FileNames: array of string);
+    procedure LCompactClick(Sender: TObject);
     procedure MainProcessReadData(Sender: TObject);
     procedure MainProcessTerminate(Sender: TObject);
     procedure Memo1Change(Sender: TObject);
@@ -96,7 +108,7 @@ type
     LangFile: TBbIniFile;
     OS, OSTarget: String;
     UserPath, UserAppsDataPath, ProgAppDataPath: String;
-    ConfigFileName, ConfigFileNameWoExt: String;
+    ConfigFileName: String;
     sUse64bitcaption: String;
     sNoLongerChkUpdates, sCannotGetNewVerList: String;
     sUpdateAlertBox: String;
@@ -110,6 +122,13 @@ type
     ChkVerInterval: Integer;
     HttpErrMsgNames: array [0..16] of string;
     idHttpErrMsgNames: array [0..16] of string;
+    TS: TstringList;
+    DisplayMemo: Boolean;
+    Original_Height, Reduced_height: Integer;
+    sFileMissing: String;
+    sOtherv2xInst: String;
+    sOutfileExists: String;
+    Working: Boolean;
     procedure Initialize;
     procedure InitAboutBox;
     procedure CheckUpdate(days: PtrInt);
@@ -239,7 +258,7 @@ begin
       UserAppsDataPath := s                     // NT to XP
     else
     UserAppsDataPath := ExtractFilePath(ExcludeTrailingPathDelimiter(s)) + 'Roaming'; // Vista to W10
-    LazGetShortLanguageID(CurLangStr);
+    //LazGetShortLanguageID(CurLangStr);  Deprecated
     CurLangStr:= GetLanguageID.LanguageCode;
   {$ENDIF}
   version := GetVersionInfo.FileVersion;
@@ -255,21 +274,21 @@ end;
 
 procedure TFv2xGUI.FormActivate(Sender: TObject);
 begin
-   if not Initialized then
+  if not Initialized then
   begin
     Initialize;
     Application.ProcessMessages;
     // async call to let icons loading
     Application.QueueAsyncCall(@CheckUpdate, ChkVerInterval);         //second parameter implicitly transtyped to PtrInt,
+    TS:= TstringList.Create;
   end;
 end;
 
 procedure TFv2xGUI.Initialize;
-var
-  winstate: TWindowState;
-  i: integer;
 begin
   if initialized then exit;
+  Original_Height:= height;
+  Reduced_height:= 2*PMain.Top+Pmain.height+Pbuttons.Height;
   //Center buttons
   BtnGo.Left:= (Pbuttons.Width-((BtnGo.Width+BtnStop.Width+BtnSettings.Width+
                                  BtnAbout.Width+BtnQuit.Width)+40)) div 2;
@@ -357,7 +376,7 @@ procedure TFv2xGUI.CheckUpdate(days: PtrInt);
 var
   errmsg: string;
   sNewVer: string;
-  CurVer, NewVer: int64;
+  //CurVerr: int64;
   alertpos: TPosition;
   alertmsg: string;
 begin
@@ -426,7 +445,7 @@ end;
 
 procedure TFv2xGUI.LoadSettings(Filename: string);
 var
-  winstate: TWindowState;
+  //winstate: TWindowState;
   i: integer;
 begin
   with FSettings do
@@ -435,11 +454,13 @@ begin
     self.Position:= poDesktopCenter;
     if Settings.SavSizePos then
     try
-      WinState := TWindowState(StrToInt('$' + Copy(Settings.WState, 1, 4)));
+      //WinState := TWindowState(StrToInt('$' + Copy(Settings.WState, 1, 4)));
       self.Top := StrToInt('$' + Copy(Settings.WState, 5, 4));
       self.Left := StrToInt('$' + Copy(Settings.WState, 9, 4));
       //self.Height := StrToInt('$' + Copy(Settings.WState, 13, 4));
       //self.Width := StrToInt('$' + Copy(Settings.WState, 17, 4));
+      DisplayMemo:= not Settings.StartMini;
+      LCompactClick(self);
     except
     end;
     // Détermination de la langue (si pas dans settings, langue par défaut)
@@ -483,6 +504,7 @@ begin
     // Main form size and position
     Settings.WState:= IntToHex(ord(self.WindowState), 4)+IntToHex(self.Top, 4)+
                       IntToHex(self.Left, 4)+IntToHex(self.Height, 4)+IntToHex(self.width, 4);
+    Settings.StartMini:= DisplayMemo ;
     Settings.Version:= version;
     settings.SaveToXMLfile(ConfigFileName); ;
     result:= true;
@@ -501,10 +523,20 @@ begin
 end;
 
 procedure TFv2xGUI.FormClose(Sender: TObject; var CloseAction: TCloseAction);
-var
-  iniCfg: TBbInifile;
 begin
   SaveSettings(all);
+end;
+
+procedure TFv2xGUI.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  Canclose:= true;
+  if Working then
+  begin;
+    if MsgDlg(Caption, 'Traitement en cours, arrêter ?', mtWarning, [mbYes, mbNo], [YesBtn, NoBtn]) = mrYes then
+    Begin
+      BtnStopClick(self);
+    end else Canclose:= False;
+  end;
 end;
 
 
@@ -514,8 +546,6 @@ begin
   if assigned(LangNums) then LangNums.free;
 end;
 
-// C:\PortableApps\Video2x\video2x -i input.mp4 -o output.mkv -w 768 -h 576 -p libplacebo --libplacebo-shader anime4k-v4-a+a --bit-rate 1500000 -e profile=main -e level=4.0
-
 procedure TFv2xGUI.BtnGoClick(Sender: TObject);
 var
   Procstr, ShadStr, ShadOption : string;
@@ -523,16 +553,22 @@ begin
   if (length(EInFile.text)=0) or (length(EOutFile.text)=0) then
   begin
     memo1.Clear ;
-    memo1.Lines.Add('Fichier d''entrée et/ou de sortie vidéo non choisis');
+    memo1.Lines.Add(sFileMissing); //'Fichier d''entrée et/ou de sortie vidéo non choisis');
+    ShowMessage(sFileMissing);
     exit;
   end;
+  if Fileexists(EOutFile.text) then
+  begin
+    if MsgDlg('Information', sOutfileExists, mtInformation, [mbYes, mbNo], [YesBtn, NoBtn]) <> mrYes then exit;
+  end;
+  Working:= true;
   Procstr:= aProcessors[CBTransform.ItemIndex];
   ShadStr:= aShaders[CBTransform.ItemIndex];
   BtnGo.Enabled:= False;
   BtnStop.Enabled:= True;
   BtnQuit.Enabled:= False;
   BtnSettings.Enabled:= False;
-  PMain.Enabled:= False;
+  //PMain.Enabled:= False;
   Try
     MainProcess := TAsyncProcess.Create(nil);
     MainProcess.Priority:= ppNormal;
@@ -544,8 +580,11 @@ begin
     MainProcess.Parameters.Add('"'+EInFile.Text+'"');
     MainProcess.Parameters.Add('-o');
     MainProcess.Parameters.Add('"'+EOutFile.Text+'"');
-    MainProcess.Parameters.Add('-c');
-    MainProcess.Parameters.Add(aEncoders[CBEncoder.ItemIndex]);
+    if CBEncoder.ItemIndex >0 then
+    begin
+      MainProcess.Parameters.Add('-c');
+      MainProcess.Parameters.Add(aEncoders[CBEncoder.ItemIndex]);
+    end;
     Case CBTransform.ItemIndex of
       0: begin
         ShadOption:= aShaLibplacebo[CBShader.ItemIndex];
@@ -586,6 +625,7 @@ begin
 
     MainProcess.Options := [poUsePipes, poNoConsole, poStderrToOutPut];
     MainProcess.Execute;
+    //LFPTimer1.StartTimer;
   except
   end;
 end;
@@ -603,6 +643,7 @@ end;
 procedure TFv2xGUI.BtnStopClick(Sender: TObject);
 begin
   MainProcess.Terminate(0);
+  Working:= False;
   BtnGo.Enabled:= True;
   BtnSettings.Enabled:= True;
   BtnStop.Enabled:= False;;
@@ -610,7 +651,7 @@ end;
 
 procedure TFv2xGUI.BtnSettingsClick(Sender: TObject);
 var
-   i, oldlng: Integer;
+  oldlng: Integer;
 begin
   With FSettings do
   begin
@@ -764,19 +805,98 @@ begin
    end;
 end;
 
-procedure TFv2xGUI.MainProcessReadData(Sender: TObject);
+procedure TFv2xGUI.LCompactClick(Sender: TObject);
 begin
-  if Sender is TAsyncProcess then
-  begin
-    Memo1.Lines.LoadFromStream(TAsyncProcess(Sender).Output);
-    Memo1.SelStart := Length(memo1.Text);
-  end;
 
+  if DisplayMemo then
+  begin
+    height:= Original_Height;
+    LCompact.Caption:= 'Λ';
+  end else
+  begin
+    height:= Reduced_Height;
+    LCompact.Caption:= 'V';
+  end;
+  displaymemo:= not DisplayMemo;
+  SettingsChanged:= true;
 end;
+
+
+
+
+procedure TFv2xGUI.MainProcessReadData(Sender: TObject);
+Var
+  //n : Integer;
+  s : String;
+  //s1: String;
+  Buffer: string;
+  BytesAvailable: DWord;
+  A: TStringArray;
+begin
+    BytesAvailable := TAsyncProcess(Sender).NumBytesAvailable;
+  if BytesAvailable > 0 then
+  begin
+    SetLength(Buffer, BytesAvailable);
+    TAsyncProcess(Sender).Output.Read(Buffer[1], BytesAvailable);
+    Memo1.Lines.Add(Buffer);
+    //[Kframe=28/69576 (0.04%); fps=28.00; elapsed=00:00:01; remaining=00:41:23
+    if Buffer[4]= 'K' then
+    try
+      A:= Buffer.split([' ']);
+      EFrames.Text:= GetPart(['='],[],A[0]);
+      Efps.Text:= GetPart(['='],[';'],A[2]);
+      s:= GetPart(['('],['%'],A[1]);
+      PrgB1.Caption:= s+'%';
+      PrgB1.Position:= StrToInt(StringReplace(s, '.', '', [rfReplaceAll])) div 10;
+      EElapsed.Text:= GetPart(['='],[';'],A[3]);
+      ERemain.Text:= GetPart(['='],[';'],A[4]);
+    except
+    end;
+  end;
+{  if Sender is TAsyncProcess then
+  begin
+    TS.LoadFromStream(TAsyncProcess(Sender).Output);
+    s:= TS.Text;
+    memo1.Lines.add(s);
+    n:= Pos('Kf', s);
+    if n>0 then
+    try
+      s:= Copy(s, n+7, 255);
+      n:= Pos('(', s);
+      EFrames.MaxLength:= n-1;
+      EFrames.Text:= s;
+      s:= Copy(s, n+1, 255);
+      n:= Pos('%', s);
+      s1:= Copy(s, 1, n-2);
+      PrgB1.Caption:= s1+'%';
+      PrgB1.Position:= StrToInt(StringReplace(s1, '.', '', [rfReplaceAll]));
+      n:= Pos('=', s);
+      s:= Copy(s, n+1, 255);
+      n:= Pos(';', s);
+      Efps.MaxLength:= n-1;
+      Efps.Text:= s;
+      n:= Pos('=', s);
+      s:= Copy(s, n+1, 255);
+      EElapsed.Maxlength:= 8;
+      EElapsed.Text:= s;
+      n:= Pos('=', s);
+      s:= Copy(s, n+1, 255);
+      ERemain.Maxlength:= 8;
+      ERemain.Text:= s;
+    except
+  end;   }
+end;
+
+
+
+
 
 procedure TFv2xGUI.MainProcessTerminate(Sender: TObject);
 begin
-    Memo1.Lines.Add('Opération terminée');
+  // raz edit box
+  Memo1.Lines.Add('Opération terminée');
+  ERemain.Text:= 'Terminé';
+  Working:= False;
     Memo1.SelStart := Length(memo1.Text);
     BtnGo.Enabled:= True;
     BtnSettings.Enabled:= True;
@@ -794,7 +914,7 @@ procedure TFv2xGUI.SBtnInClick(Sender: TObject);
 begin
  // openFileDialog.Filter = "Images (*.jpg;*.png)|*.jpg;*.png|Tous les fichiers (*.*)|*.*";
 
-  OD1.Filter:= 'Video files (*.mp4,*.mkv,*.ts,...)|*.ts;*.mp4;*.mkv;*.mov;*.avi|Tous les fichiers (*.*)|*.*';
+  OD1.Filter:= 'Video files (*.mp4,*.mkv,*.ts,...)|*.ts;*.mp4;*.mkv;*.mov;*.mpg;*.avi|Tous les fichiers (*.*)|*.*';
   if OD1.Execute then
      EInFile.Text:= OD1.FileName;
 end;
@@ -831,9 +951,9 @@ begin
       if UpperCase(pe32.szExeFile)='VIDEO2X.EXE' then
       begin
         Memo1.lines.Add('Une autre instance de Video2X est en cours d''exécution');
-        if MessageDlg('Information', 'Une autre instance de Video2X est en cours d''exécution'+sLineBreak+
+        if MsgDlg(Caption, 'Une autre instance de Video2X est en cours d''exécution'+sLineBreak+
                                      'Cela risque de ralenbtir le traitement envisagé.'+sLineBreak+
-                                     'Voulez-vous la fermer maintenant ?', mtInformation, [mbYes, mbNo], 0) = mrYes then
+                                     'Voulez-vous la fermer maintenant ?', mtInformation,  [mbYes, mbNo], [YesBtn, NoBtn] ) = mrYes then
          begin
          Try    //trying to get access to process
             AHandle := OpenProcess (PROCESS_ALL_ACCESS,False,pe32.th32ProcessID); //uses windows
@@ -866,6 +986,7 @@ end;
 procedure TFv2xGUI.Translate(LngFile: TBbInifile);
 var
   prgName: String;
+  sv2x1, sv2x2, sv2x3: String;
 begin
   If Assigned(lngFile) then
   With LngFile do
@@ -888,24 +1009,35 @@ begin
     sNoLongerChkUpdates:= ReadString('main','sNoLongerChkUpdates', 'Ne plus rechercher de mise à jour');
     sUpdateAlertBox:= ReadString('main','sUpdateAlertBox', 'Version actuelle: %sUne nouvelle version %s est disponible');
     sCannotGetNewVerList:= ReadString('main','sCannotGetNewVerList', 'Liste des nouvelles versions indisponible');
-    LInFile.Caption:= ReadString('main','LInFile.Caption', 'Fichier d''entrée');
-    LOutFile.Caption:= ReadString('main','LOutFile.Caption', 'Fichier de sortie');
-    LTransform.Caption:= ReadString('main','LTransform.Caption','Traitement');
-    LShader.Caption:=  ReadString('main','LShader.Caption','Shader');
-    LWidth.Caption:= ReadString('main','LWidth.Caption','Largeur');
-    LHeight.Caption:= ReadString('main','LHeight.Caption','Hauteur');
-    LBitrate.Caption:= ReadString('main','LBitrate.Caption','Débit (Kb/s)');
-    LScaling.Caption:= ReadString('main','LScaling.Caption','Mise à l''échelle');
-    LProfil.Caption:= ReadString('main','LProfil.Caption','Profil');
-    LLevel.Caption:=  ReadString('main','LLevel.Caption','Niveau');
-    LNoise.Caption:= ReadString('main','LNoise.Caption','Niveau de bruit');
-    LThreads.Caption:= ReadString('main','LThreads.Caption','Threads');
-    LSynchro.Caption:= ReadString('main','LSynchro.Caption','Décal. synchro');
-    BtnGo.Caption:= ReadString('main','BtnGo.Caption','Démarrer');
-    BtnStop.Caption:= ReadString('main','BtnStop.Caption','Arrêter');
-    BtnSettings.Caption:= ReadString('main','BtnSettings.Caption','Configuration');
-    BtnAbout.Caption:= ReadString('main','BtnAbout.Caption', 'A propos');;
-    BtnQuit.Caption:= ReadString('main','BtnQuit.Caption','Quitter');
+    sFileMissing:= ReadString('main','sFileMissing', 'Fichier d''entrée et/ou de sortie vidéo non choisis');
+    sv2x1:= ReadString('main','sv2x1','Une autre instance de Video2X est en cours d''exécution');
+    sv2x2:= ReadString('main','sv2x2','Cela risque de ralentir le traitement envisagé.');
+    sv2x3:= ReadString('main','sv2x3', 'Voulez-vous la fermer maintenant ?');
+    sOtherv2xInst:=sv2x1+sLineBreak+sV2x2+sLineBreak+sv2x3;
+    sOutfileExists:= ReadString('main','sOutfileExists', 'Le fichier de sortie sélectionné existe. Voulez-vous le remplacer ?') ;
+    LInFile.Caption:= ReadString('main','LInFile.Caption', LInFile.Caption);
+    LOutFile.Caption:= ReadString('main','LOutFile.Caption', LOutFile.Caption);
+    LTransform.Caption:= ReadString('main','LTransform.Caption',LTransform.Caption);
+    LShader.Caption:=  ReadString('main','LShader.Caption',LShader.Caption);
+    LWidth.Caption:= ReadString('main','LWidth.Caption',LWidth.Caption);
+    LHeight.Caption:= ReadString('main','LHeight.Caption',LHeight.Caption);
+    LBitrate.Caption:= ReadString('main','LBitrate.Caption',LBitrate.Caption);
+    LScaling.Caption:= ReadString('main','LScaling.Caption',LScaling.Caption);
+    LProfil.Caption:= ReadString('main','LProfil.Caption',LProfil.Caption);
+    LLevel.Caption:=  ReadString('main','LLevel.Caption',LLevel.Caption);
+    LNoise.Caption:= ReadString('main','LNoise.Caption',LNoise.Caption);
+    LThreads.Caption:= ReadString('main','LThreads.Caption',LThreads.Caption);
+    LSynchro.Caption:= ReadString('main','LSynchro.Caption',LSynchro.Caption);
+    BtnGo.Caption:= ReadString('main','BtnGo.Caption',BtnGo.Caption);
+    BtnStop.Caption:= ReadString('main','BtnStop.Caption',BtnStop.Caption);
+    BtnSettings.Caption:= ReadString('main','BtnSettings.Caption',BtnSettings.Caption);
+    BtnAbout.Caption:= ReadString('main','BtnAbout.Caption',BtnAbout.Caption);
+    BtnQuit.Caption:= ReadString('main','BtnQuit.Caption', BtnQuit.Caption);
+    LKFrame.Caption:= ReadString('main','LKFrame.Caption', LKFrame.Caption);
+    Lfps.Caption:= ReadString('main','Lfps.Caption', Lfps.Caption);
+    LElapsed.Caption:= ReadString('main','LElapsed.Caption', LElapsed.Caption);
+    LRemain.Caption:= ReadString('main','LRemain.Caption', LRemain.Caption);
+    LCompact.Hint:=ReadString('main','LCompact.Hint',LCompact.Hint);
 
     //Settings
     FSettings.Translate(LngFile);

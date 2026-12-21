@@ -26,6 +26,12 @@ sUse64bitcaption=Use the 64bit version of the program
 sNoLongerChkUpdates=No longer check updates
 sUpdateAlertBox=Current version: %sA new version %s is available
 sCannotGetNewVerList=Cannot get new versions list
+sFileMissing=Entry and/or output file not selected
+sv2x1=Another Video2x instance is currently running.
+sv2x2=It could make the processing slower.
+sv2x3=Do you want close it now ?
+sOutfileExists=Output file already exists. Do you  want replace it ?
+
 LInFile.Caption=Input file
 LOutFile.Caption=Output file
 LTransform.Caption=Processing
@@ -44,6 +50,11 @@ BtnStop.Caption=Stop
 BtnSettings.Caption=Settings
 BtnQuit.Caption=Quit
 BtnAbout.Caption=About
+LKFrame.Caption=Key frame
+Lfps.Caption=Frames/s
+LElapsed.Caption=Elapsed
+LRemain.Caption=Remain time
+LCompact.Hint=Click to show or hide the log
 
 [FSettings]
 ;Settings

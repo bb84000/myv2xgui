@@ -9,3 +9,10 @@ Version 0.3.0.4 - 19/12/2026
 - Ghanged update function in AboutBox
 - Added installer
 
+Version 0.3.1.0 - 21/12/2026
+- Progress bar and other operation stuff added
+- Show/hide console output
+- Refined processing data display
+- added alert when output file already exists
+- added some safety stuff
+

@@ -20,9 +20,9 @@
     <VersionInfo>
       <UseVersionInfo Value="True"/>
       <MinorVersionNr Value="3"/>
-      <BuildNr Value="4"/>
+      <RevisionNr Value="1"/>
       <Attributes pvaPreRelease="True"/>
-      <StringTable Comments="GUI for video2x console application" CompanyName="bb - sdtp" FileDescription="GUI for video2x console application" InternalName="myv2xgui" LegalTrademarks="bb - sdtp - defcember 2026" OriginalFilename="myv2xgui.exe" ProductName="myv2xgui" ProductVersion="0.3.0.4"/>
+      <StringTable Comments="GUI for video2x console application" CompanyName="bb - sdtp" FileDescription="GUI for video2x console application" InternalName="myv2xgui" LegalTrademarks="bb - sdtp - defcember 2026" OriginalFilename="myv2xgui.exe" ProductName="myv2xgui" ProductVersion="0.3.1.0"/>
     </VersionInfo>
     <BuildModes Count="1">
       <Item1 Name="Default" Default="True"/>
@@ -34,19 +34,22 @@
     <RunParams>
       <FormatVersion Value="2"/>
     </RunParams>
-    <RequiredPackages Count="4">
+    <RequiredPackages Count="5">
       <Item1>
-        <PackageName Value="TaurusTLSRT"/>
+        <PackageName Value="ExCtrlsPkg_dsgn"/>
       </Item1>
       <Item2>
-        <PackageName Value="ExCtrlsPkg"/>
+        <PackageName Value="TaurusTLSRT"/>
       </Item2>
       <Item3>
-        <PackageName Value="lazbbcomponents"/>
+        <PackageName Value="ExCtrlsPkg"/>
       </Item3>
       <Item4>
-        <PackageName Value="LCL"/>
+        <PackageName Value="lazbbcomponents"/>
       </Item4>
+      <Item5>
+        <PackageName Value="LCL"/>
+      </Item5>
     </RequiredPackages>
     <Units Count="5">
       <Unit0>

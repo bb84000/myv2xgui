@@ -27,6 +27,12 @@ sUse64bitcaption=Utilisez la version 64 bits de ce programme
 sNoLongerChkUpdates=Ne plus rechercher de mise à jour
 sUpdateAlertBox=Version actuelle: %sUne nouvelle version %s est disponible
 sCannotGetNewVerList=Liste des nouvelles versions indisponible
+sFileMissing=Fichier d''entrée et/ou de sortie vidéo non choisis
+sv2x1=Une autre instance de Video2X est en cours d'exécution
+sv2x2=Cela risque de ralentir le traitement envisagé.;
+sv2x3=Voulez-vous la fermer maintenant ?
+sOutfileExists=Le fichier de sortie sélectionné existe déjà. Voulez-vous le remplacer ?
+
 LInFile.Caption=Fichier d'entrée
 LOutFile.Caption=Fichier de sortie
 LTransform.Caption=Traitement
@@ -39,12 +45,17 @@ LProfil.Caption=Profil
 LLevel.Caption=Niveau
 LNoise.Caption=Niveau de bruit
 LThreads.Caption=Threads
-LSynchro.Caption=Décal. synchro
+LSynchro.Caption=Décalage synchro
 BtnGo.Caption=Démarrer
 BtnStop.Caption=Arrêter
 BtnSettings.Caption=Configuration
 BtnQuit.Caption=Quitter
 BtnAbout.Caption=A propos
+LKFrame.Caption=Trame clé
+Lfps.Caption=Trames/s
+LElapsed.Caption=Ecoulé
+LRemain.Caption=Temps restant
+LCompact.Hint=Cliqueer pour afficher ou masquer le journal
 
 [FSettings]
 ;Settings

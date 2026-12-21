@@ -1,29 +1,55 @@
 object Fv2xGUI: TFv2xGUI
-  Left = 641
-  Height = 431
-  Top = 197
-  Width = 734
+  Left = 484
+  Height = 464
+  Top = 30
+  Width = 719
   AllowDropFiles = True
   Anchors = []
   BorderStyle = bsSingle
   Caption = 'Video2xGUI'
-  ClientHeight = 431
-  ClientWidth = 734
+  ClientHeight = 464
+  ClientWidth = 719
   Position = poDesktopCenter
   LCLVersion = '4.8.0.0'
   OnActivate = FormActivate
   OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnDropFiles = FormDropFiles
+  object PMemo: TPanel
+    Left = 16
+    Height = 102
+    Top = 288
+    Width = 688
+    BevelInner = bvLowered
+    Caption = 'PMemo'
+    ClientHeight = 102
+    ClientWidth = 688
+    TabOrder = 2
+    object Memo1: TMemo
+      Left = 2
+      Height = 98
+      Top = 2
+      Width = 684
+      Align = alClient
+      BorderStyle = bsNone
+      Lines.Strings = (
+        'Memo1'
+      )
+      ReadOnly = True
+      ScrollBars = ssAutoBoth
+      TabOrder = 0
+    end
+  end
   object PMain: TPanel
     Left = 16
-    Height = 226
-    Top = 8
-    Width = 704
+    Height = 262
+    Top = 16
+    Width = 688
     BevelInner = bvLowered
-    ClientHeight = 226
-    ClientWidth = 704
+    ClientHeight = 262
+    ClientWidth = 688
     TabOrder = 0
     object LInFile: TLabel
       Left = 17
@@ -46,9 +72,9 @@ object Fv2xGUI: TFv2xGUI
       OnChange = FileEnter
     end
     object SBtnIn: TSpeedButton
-      Left = 656
+      Left = 648
       Height = 25
-      Top = 18
+      Top = 20
       Width = 25
       Glyph.Data = {
         36040000424D3604000000000000360000002800000010000000100000000100
@@ -105,9 +131,9 @@ object Fv2xGUI: TFv2xGUI
       OnChange = FileEnter
     end
     object SBtnOut: TSpeedButton
-      Left = 656
+      Left = 647
       Height = 25
-      Top = 50
+      Top = 48
       Width = 25
       Glyph.Data = {
         36040000424D3604000000000000360000002800000010000000100000000100
@@ -150,7 +176,7 @@ object Fv2xGUI: TFv2xGUI
     object LWidth: TLabel
       Left = 17
       Height = 17
-      Top = 110
+      Top = 112
       Width = 90
       AutoSize = False
       Caption = 'Largeur (px)'
@@ -185,7 +211,7 @@ object Fv2xGUI: TFv2xGUI
       Top = 170
       Width = 90
       AutoSize = False
-      Caption = 'Bitrate (Kb/s)'
+      Caption = 'Débit (Kb/s)'
     end
     object SEBitrate: TSpinEdit
       Left = 120
@@ -196,7 +222,7 @@ object Fv2xGUI: TFv2xGUI
       Value = 1000
     end
     object CBProfile: TComboBox
-      Left = 280
+      Left = 312
       Height = 25
       Top = 138
       Width = 100
@@ -215,7 +241,7 @@ object Fv2xGUI: TFv2xGUI
       OnChange = CBProfileChange
     end
     object LProfil: TLabel
-      Left = 232
+      Left = 240
       Height = 17
       Top = 140
       Width = 64
@@ -223,15 +249,15 @@ object Fv2xGUI: TFv2xGUI
       Caption = 'Profil'
     end
     object LLevel: TLabel
-      Left = 232
+      Left = 240
       Height = 17
       Top = 170
       Width = 64
       AutoSize = False
-      Caption = 'Level'
+      Caption = 'NIveau'
     end
     object CBLevel: TComboBox
-      Left = 280
+      Left = 312
       Height = 25
       Top = 168
       Width = 100
@@ -293,17 +319,17 @@ object Fv2xGUI: TFv2xGUI
       TabOrder = 8
     end
     object LScaling: TLabel
-      Left = 440
+      Left = 320
       Height = 17
-      Top = 202
+      Top = 80
       Width = 90
       AutoSize = False
       Caption = 'Mise à échelle '
     end
     object SEScaling: TSpinEdit
-      Left = 544
+      Left = 344
       Height = 25
-      Top = 200
+      Top = 78
       Width = 95
       MaxValue = 4
       MinValue = 2
@@ -311,15 +337,15 @@ object Fv2xGUI: TFv2xGUI
       Value = 2
     end
     object LNoise: TLabel
-      Left = 448
+      Left = 464
       Height = 17
       Top = 112
-      Width = 90
+      Width = 95
       AutoSize = False
-      Caption = 'Niveau bruit'
+      Caption = 'Niveau de bruit'
     end
     object SENoise: TSpinEdit
-      Left = 544
+      Left = 576
       Height = 25
       Top = 108
       Width = 96
@@ -329,15 +355,15 @@ object Fv2xGUI: TFv2xGUI
       OnChange = SENoiseChange
     end
     object LSynchro: TLabel
-      Left = 448
+      Left = 464
       Height = 17
       Top = 172
-      Width = 90
+      Width = 106
       AutoSize = False
-      Caption = 'Décal. synchro'
+      Caption = 'Décalage synchro'
     end
     object SESynchro: TSpinEdit
-      Left = 544
+      Left = 576
       Height = 25
       Top = 168
       Width = 96
@@ -345,7 +371,7 @@ object Fv2xGUI: TFv2xGUI
       TabOrder = 11
     end
     object LThreads: TLabel
-      Left = 448
+      Left = 464
       Height = 17
       Top = 140
       Width = 90
@@ -353,7 +379,7 @@ object Fv2xGUI: TFv2xGUI
       Caption = 'Threads'
     end
     object SEThreads: TSpinEdit
-      Left = 544
+      Left = 576
       Height = 25
       Top = 136
       Width = 96
@@ -363,7 +389,7 @@ object Fv2xGUI: TFv2xGUI
       Value = 1
     end
     object CBEncoder: TComboBox
-      Left = 280
+      Left = 312
       Height = 25
       Top = 108
       Width = 100
@@ -381,24 +407,115 @@ object Fv2xGUI: TFv2xGUI
       OnChange = CBEncoderChange
     end
     object LEncoder: TLabel
-      Left = 232
+      Left = 240
       Height = 17
       Top = 110
       Width = 64
       AutoSize = False
       Caption = 'Codec'
     end
+    object LKFrame: TLabel
+      Left = 17
+      Height = 17
+      Top = 232
+      Width = 60
+      AutoSize = False
+      Caption = 'Trame clé'
+    end
+    object Lfps: TLabel
+      Left = 177
+      Height = 17
+      Top = 232
+      Width = 55
+      AutoSize = False
+      Caption = 'Trames/s'
+    end
+    object PrgB1: TProgressbarEx
+      Left = 17
+      Height = 25
+      Top = 200
+      Width = 655
+      Max = 1000
+      TextMode = tmCustom
+    end
+    object LCompact: TLabel
+      Left = 648
+      Height = 17
+      Hint = 'Cliqueer pour afficher ou masquer le journal'
+      Top = 232
+      Width = 24
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'Λ'
+      Font.Style = [fsBold]
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = LCompactClick
+    end
+    object LRemain: TLabel
+      Left = 322
+      Height = 17
+      Top = 232
+      Width = 90
+      AutoSize = False
+      Caption = 'Temps restant'
+    end
+    object EFrames: TEdit
+      Left = 82
+      Height = 17
+      Top = 232
+      Width = 90
+      BorderStyle = bsNone
+      ReadOnly = True
+      TabOrder = 14
+    end
+    object Efps: TEdit
+      Left = 237
+      Height = 17
+      Top = 232
+      Width = 80
+      BorderStyle = bsNone
+      ReadOnly = True
+      TabOrder = 15
+    end
+    object ERemain: TEdit
+      Left = 417
+      Height = 17
+      Top = 232
+      Width = 75
+      BorderStyle = bsNone
+      ReadOnly = True
+      TabOrder = 16
+    end
+    object LElapsed: TLabel
+      Left = 497
+      Height = 17
+      Top = 232
+      Width = 50
+      AutoSize = False
+      Caption = 'Ecoulé'
+    end
+    object EElapsed: TEdit
+      Left = 552
+      Height = 17
+      Top = 232
+      Width = 75
+      BorderStyle = bsNone
+      ReadOnly = True
+      TabOrder = 17
+    end
   end
   object Pbuttons: TPanel
     Left = 0
     Height = 55
-    Top = 376
-    Width = 734
+    Top = 409
+    Width = 719
     Align = alBottom
     Alignment = taLeftJustify
     BevelInner = bvLowered
     ClientHeight = 55
-    ClientWidth = 734
+    ClientWidth = 719
     TabOrder = 1
     object BtnQuit: TButton
       Left = 522
@@ -430,7 +547,7 @@ object Fv2xGUI: TFv2xGUI
     object BtnStop: TButton
       Left = 222
       Height = 25
-      Top = 15
+      Top = 16
       Width = 90
       Caption = 'Arrêter'
       Enabled = False
@@ -448,53 +565,19 @@ object Fv2xGUI: TFv2xGUI
       OnClick = BtnGoClick
     end
   end
-  object PMemo: TPanel
-    Left = 16
-    Height = 106
-    Top = 256
-    Width = 706
-    BevelInner = bvLowered
-    Caption = 'PMemo'
-    ClientHeight = 106
-    ClientWidth = 706
-    TabOrder = 2
-    object Memo1: TMemo
-      Left = 2
-      Height = 102
-      Top = 2
-      Width = 702
-      Align = alClient
-      BorderStyle = bsNone
-      Lines.Strings = (
-        'Memo1'
-      )
-      ReadOnly = True
-      ScrollBars = ssAutoBoth
-      TabOrder = 0
-    end
-  end
   object SpeedButton1: TSpeedButton
     Left = 139
     Height = 1
     Top = 387
     Width = 53
   end
-  object StMessages: TStaticText
-    Left = 325
-    Height = 18
-    Top = 248
-    Width = 75
-    AutoSize = True
-    Caption = '  Messages  '
-    TabOrder = 3
-  end
   object OD1: TOpenDialog
-    Left = 640
-    Top = 256
+    Left = 624
+    Top = 304
   end
   object SD1: TSaveDialog
-    Left = 672
-    Top = 256
+    Left = 664
+    Top = 304
   end
   object OsVersion: TbbOsVersion
     ProdStrs.Strings = (
@@ -503,7 +586,7 @@ object Fv2xGUI: TFv2xGUI
       'Professional'
       'Server'
     )
-    Left = 593
-    Top = 256
+    Left = 584
+    Top = 304
   end
 end

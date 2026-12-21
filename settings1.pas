@@ -240,7 +240,7 @@ begin
     iNode.AppendChild(SaveItem(iNode, 'nochknewver', BoolToString(FNoChkNewVer)));
     //iNode.AppendChild(SaveItem(iNode, 'translatetimedate', BoolToString(FTranslateTimeDate)));
     //iNode.AppendChild(SaveItem(iNode, 'startup', BoolToString(FStartup)));
-    //iNode.AppendChild(SaveItem(iNode, 'startmini',BoolToString(FStartMini)));
+    iNode.AppendChild(SaveItem(iNode, 'startmini',BoolToString(FStartMini)));
     iNode.AppendChild(SaveItem(iNode, 'langstr', FLangStr));
     //iNode.AppendChild(SaveItem(iNode, 'datafolder', FDataFolder));
     iNode.AppendChild(SaveItem(iNode, 'video2xpath', Fvideo2xPath));
@@ -300,7 +300,7 @@ begin
       if upCaseSetting = 'NOCHKNEWVER' then FNoChkNewVer:= StringToBool(s);
       //if upCaseSetting = 'TRANSLATETIMEDATE' then FTranslateTimeDate:= StringToBool(s);
       //if upCaseSetting = 'STARTUP' then FStartup:= StringToBool(s);
-      //if upCaseSetting = 'STARTMINI' then FStartMini:= StringToBool(s);
+      if upCaseSetting = 'STARTMINI' then FStartMini:= StringToBool(s);
       if upCaseSetting = 'LANGSTR' then FLangStr:= s;
       //if upCaseSetting = 'DATAFOLDER' then FDataFolder:= s;
       if upCaseSetting = 'VIDEO2XPATH' then video2xPath:= s;

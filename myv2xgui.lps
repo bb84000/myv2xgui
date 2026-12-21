@@ -4,13 +4,13 @@
     <PathDelim Value="\"/>
     <Version Value="12"/>
     <BuildModes Active="Default"/>
-    <Units Count="31">
+    <Units Count="34">
       <Unit0>
         <Filename Value="myv2xgui.lpr"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="9"/>
+        <EditorIndex Value="14"/>
         <CursorPos Y="21"/>
-        <UsageCount Value="92"/>
+        <UsageCount Value="106"/>
         <Loaded Value="True"/>
       </Unit0>
       <Unit1>
@@ -20,36 +20,37 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="Myv2xGUI1"/>
-        <TopLine Value="322"/>
-        <CursorPos X="69" Y="335"/>
-        <UsageCount Value="92"/>
+        <TopLine Value="547"/>
+        <CursorPos X="18" Y="564"/>
+        <UsageCount Value="106"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit1>
       <Unit2>
         <Filename Value="..\lazbbunits\lazbbutils.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="992"/>
-        <CursorPos X="6" Y="1020"/>
-        <UsageCount Value="84"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="150"/>
+        <CursorPos X="11" Y="161"/>
+        <UsageCount Value="98"/>
+        <Loaded Value="True"/>
       </Unit2>
       <Unit3>
         <Filename Value="myv2xgui.ini"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="4"/>
-        <CursorPos X="20" Y="12"/>
-        <UsageCount Value="63"/>
+        <EditorIndex Value="9"/>
+        <CursorPos Y="12"/>
+        <UsageCount Value="77"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Ini"/>
       </Unit3>
       <Unit4>
         <Filename Value="History.txt"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="1"/>
-        <CursorPos X="3" Y="5"/>
-        <UsageCount Value="28"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="6"/>
+        <CursorPos Y="18"/>
+        <UsageCount Value="42"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="Text"/>
       </Unit4>
@@ -57,7 +58,7 @@
         <Filename Value="TLHelp32.inc"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="6" Y="6"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="28"/>
       </Unit5>
       <Unit6>
         <Filename Value="jwatlhelp32.pas"/>
@@ -65,39 +66,40 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="607"/>
         <CursorPos X="12" Y="632"/>
-        <UsageCount Value="20"/>
+        <UsageCount Value="19"/>
       </Unit6>
       <Unit7>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\fcl-process\src\process.pp"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="24"/>
         <CursorPos X="48" Y="26"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="12"/>
       </Unit7>
       <Unit8>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\rtl\objpas\classes\classesh.inc"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="731"/>
         <CursorPos X="15" Y="746"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
       </Unit8>
       <Unit9>
         <Filename Value="C:\lazarus\lcl\stdctrls.pp"/>
         <UnitName Value="StdCtrls"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="460"/>
-        <CursorPos X="14" Y="475"/>
-        <UsageCount Value="7"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="1608"/>
+        <CursorPos X="14" Y="1627"/>
+        <UsageCount Value="12"/>
+        <Loaded Value="True"/>
       </Unit9>
       <Unit10>
         <Filename Value="settings1.pas"/>
         <ComponentName Value="FSettings"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="7"/>
-        <TopLine Value="228"/>
-        <CursorPos X="7" Y="245"/>
-        <UsageCount Value="23"/>
+        <EditorIndex Value="12"/>
+        <TopLine Value="269"/>
+        <CursorPos X="38" Y="273"/>
+        <UsageCount Value="32"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit10>
@@ -106,14 +108,14 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="588"/>
         <CursorPos X="28" Y="116"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
       </Unit11>
       <Unit12>
         <Filename Value="..\lazbbunits\lazbbinifiles.pas"/>
-        <EditorIndex Value="8"/>
+        <EditorIndex Value="13"/>
         <TopLine Value="9"/>
         <CursorPos X="16" Y="17"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="34"/>
         <Loaded Value="True"/>
       </Unit12>
       <Unit13>
@@ -122,13 +124,13 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="120"/>
         <CursorPos X="3" Y="215"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
       </Unit13>
       <Unit14>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\rtl\win64\windows.pp"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="14" Y="39"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="7"/>
       </Unit14>
       <Unit15>
         <Filename Value="..\lazbbunits\jwatlhelp32.pas"/>
@@ -136,20 +138,20 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="35"/>
         <CursorPos X="35" Y="47"/>
-        <UsageCount Value="19"/>
+        <UsageCount Value="18"/>
       </Unit15>
       <Unit16>
         <Filename Value="..\lazbbunits\LazTlHelp32.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="604"/>
         <CursorPos X="37" Y="633"/>
-        <UsageCount Value="12"/>
+        <UsageCount Value="11"/>
       </Unit16>
       <Unit17>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\winunits-jedi\src\jwawintype.pas"/>
         <UnitName Value="JwaWinType"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="9"/>
+        <UsageCount Value="8"/>
       </Unit17>
       <Unit18>
         <Filename Value="..\lazbbunits\lazbbtlhelp32.pas"/>
@@ -157,14 +159,14 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="103"/>
         <CursorPos X="60" Y="195"/>
-        <UsageCount Value="16"/>
+        <UsageCount Value="15"/>
       </Unit18>
       <Unit19>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\rtl\win\sysutils.pp"/>
         <UnitName Value="SysUtils"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="48"/>
-        <UsageCount Value="16"/>
+        <UsageCount Value="15"/>
       </Unit19>
       <Unit20>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\winceunits\src\tlhelp32.pas"/>
@@ -172,30 +174,29 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="124"/>
         <CursorPos X="80" Y="148"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="9"/>
       </Unit20>
       <Unit21>
         <Filename Value="..\Packets\Lazbbcomponents\lazbbosversion.pas"/>
         <UnitName Value="lazbbOsVersion"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="246"/>
-        <UsageCount Value="11"/>
+        <UsageCount Value="10"/>
       </Unit21>
       <Unit22>
         <Filename Value="lang\fr.lng"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="33"/>
-        <CursorPos Y="49"/>
-        <UsageCount Value="20"/>
+        <EditorIndex Value="10"/>
+        <TopLine Value="21"/>
+        <CursorPos X="60" Y="34"/>
+        <UsageCount Value="29"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="None"/>
       </Unit22>
       <Unit23>
         <Filename Value="lang\en.lng"/>
-        <EditorIndex Value="6"/>
-        <TopLine Value="105"/>
-        <CursorPos X="21" Y="17"/>
-        <UsageCount Value="19"/>
+        <EditorIndex Value="11"/>
+        <CursorPos X="36" Y="33"/>
+        <UsageCount Value="28"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="None"/>
       </Unit23>
@@ -206,17 +207,17 @@
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="53" Y="215"/>
-        <UsageCount Value="9"/>
+        <UsageCount Value="8"/>
       </Unit24>
       <Unit25>
         <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
         <ComponentName Value="UpdateDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="8"/>
         <TopLine Value="45"/>
         <CursorPos X="50" Y="62"/>
-        <UsageCount Value="17"/>
+        <UsageCount Value="26"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit25>
@@ -225,10 +226,10 @@
         <ComponentName Value="AboutDlg"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="7"/>
         <TopLine Value="136"/>
         <CursorPos Y="163"/>
-        <UsageCount Value="17"/>
+        <UsageCount Value="26"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit26>
@@ -238,7 +239,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="18"/>
         <CursorPos X="29" Y="35"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="12"/>
       </Unit27>
       <Unit28>
         <Filename Value="C:\lazarus\components\lazutils\utf8process.pp"/>
@@ -246,13 +247,13 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="33"/>
         <CursorPos X="26" Y="51"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="12"/>
       </Unit28>
       <Unit29>
         <Filename Value="C:\lazarus\components\lazutils\fileutil.pas"/>
         <UnitName Value="FileUtil"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="12"/>
+        <UsageCount Value="11"/>
       </Unit29>
       <Unit30>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\fcl-extra\src\fileinfo.pp"/>
@@ -260,118 +261,153 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="488"/>
         <CursorPos X="29" Y="447"/>
-        <UsageCount Value="11"/>
+        <UsageCount Value="10"/>
       </Unit30>
+      <Unit31>
+        <Filename Value="C:\lazarus\components\lazutils\lazutf8.pas"/>
+        <UnitName Value="LazUTF8"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="211"/>
+        <CursorPos X="81" Y="228"/>
+        <UsageCount Value="13"/>
+        <Loaded Value="True"/>
+      </Unit31>
+      <Unit32>
+        <Filename Value="C:\lazarus\lcl\controls.pp"/>
+        <UnitName Value="Controls"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="1554"/>
+        <CursorPos X="14" Y="1571"/>
+        <UsageCount Value="12"/>
+        <Loaded Value="True"/>
+      </Unit32>
+      <Unit33>
+        <Filename Value="C:\lazarus\lcl\forms.pp"/>
+        <UnitName Value="Forms"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="48"/>
+        <CursorPos X="3" Y="66"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+      </Unit33>
     </Units>
-    <JumpHistory Count="27" HistoryIndex="26">
+    <JumpHistory Count="29" HistoryIndex="28">
       <Position1>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="264" Column="47" TopLine="237"/>
+        <Caret Line="312" Column="16" TopLine="283"/>
       </Position1>
       <Position2>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="392" Column="9" TopLine="309"/>
+        <Caret Line="330" Column="29" TopLine="302"/>
       </Position2>
       <Position3>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="359" Column="19" TopLine="351"/>
+        <Caret Line="391" Column="27" TopLine="362"/>
       </Position3>
       <Position4>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="393" Column="15" TopLine="376"/>
+        <Caret Line="393" Column="36" TopLine="364"/>
       </Position4>
       <Position5>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="395" Column="6" TopLine="381"/>
+        <Caret Line="397" Column="34" TopLine="368"/>
       </Position5>
       <Position6>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="67" Column="12" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="543" Column="16" TopLine="514"/>
       </Position6>
       <Position7>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="62" Column="50" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position7>
       <Position8>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="65" Column="49" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position8>
       <Position9>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="66" Column="49" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="938" Column="18" TopLine="909"/>
       </Position9>
       <Position10>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="67" Column="53" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position10>
       <Position11>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="68" Column="49" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="987" Column="5" TopLine="781"/>
       </Position11>
       <Position12>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="72" Column="27" TopLine="54"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position12>
       <Position13>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="91" Column="16" TopLine="62"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="940" Column="122" TopLine="909"/>
       </Position13>
       <Position14>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="104" Column="34" TopLine="75"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position14>
       <Position15>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="139" Column="64" TopLine="111"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="938" Column="18" TopLine="909"/>
       </Position15>
       <Position16>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="146" Column="68" TopLine="118"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="329" Column="11" TopLine="312"/>
       </Position16>
       <Position17>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="156" Column="29" TopLine="128"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="938" Column="18" TopLine="909"/>
       </Position17>
       <Position18>
-        <Filename Value="..\lazbbunits\lazbbupdatedlg.pas"/>
-        <Caret Line="317" Column="81" TopLine="288"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="331" Column="73" TopLine="312"/>
       </Position18>
       <Position19>
-        <Filename Value="..\lazbbunits\lazbbaboutdlg.pas"/>
-        <Caret Line="163" Column="24" TopLine="155"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="548" Column="91" TopLine="533"/>
       </Position19>
       <Position20>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="185" Column="13" TopLine="177"/>
+        <Caret Line="626" Column="3" TopLine="624"/>
       </Position20>
       <Position21>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="298" Column="19" TopLine="276"/>
+        <Caret Line="523" Column="76" TopLine="505"/>
       </Position21>
       <Position22>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="808" TopLine="786"/>
+        <Caret Line="524" Column="64" TopLine="506"/>
       </Position22>
       <Position23>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="275" Column="37" TopLine="251"/>
+        <Caret Line="534" Column="8" TopLine="516"/>
       </Position23>
       <Position24>
-        <Filename Value="myv2xgui.lpr"/>
-        <Caret Line="21"/>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="532" Column="19" TopLine="317"/>
       </Position24>
       <Position25>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="275" Column="19" TopLine="255"/>
+        <Caret Line="564" Column="4" TopLine="549"/>
       </Position25>
       <Position26>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="274" Column="19" TopLine="254"/>
+        <Caret Line="899" Column="19" TopLine="880"/>
       </Position26>
       <Position27>
         <Filename Value="myv2xgui1.pas"/>
-        <Caret Line="275" Column="33" TopLine="257"/>
+        <Caret Line="234" Column="3" TopLine="227"/>
       </Position27>
+      <Position28>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="533" Column="13" TopLine="530"/>
+      </Position28>
+      <Position29>
+        <Filename Value="myv2xgui1.pas"/>
+        <Caret Line="539" Column="8" TopLine="521"/>
+      </Position29>
     </JumpHistory>
     <RunParams>
       <FormatVersion Value="2"/>
